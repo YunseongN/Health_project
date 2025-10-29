@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  jackson:
+    time-zone: Asia/Seoul
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc.time_zone: Asia/Seoul
+  flyway:
+    enabled: false
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/fitness_matching?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    jpa:
+      hibernate:
+        ddl-auto: validate   # 개발 초기엔 update 써도 됨
+      open-in-view: false
+      properties:
+        hibernate:
+          format_sql: true
+          jdbc.time_zone: Asia/Seoul
+
+    flyway:
+      enabled: false         # 마이그레이션 스크립트 넣으면 true로
+
+app:
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
